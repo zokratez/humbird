@@ -5,6 +5,6 @@
   "type": "module",
   "scripts": {
     "typecheck": "tsc --noEmit",
-    "test": "node -e \"process.exit(0)\""
+    "test": "node --test src/yin.test.ts src/yin-fixtures.test.ts"
   }
 }
