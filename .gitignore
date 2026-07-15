@@ -1,5 +1,7 @@
 node_modules/
 .expo/
+apps/mobile/ios/
+apps/mobile/android/
 dist/
 coverage/
 .DS_Store
@@ -7,4 +9,3 @@ coverage/
 .env.*
 !.env.example
 .codex/local.json
-
