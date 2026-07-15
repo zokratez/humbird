@@ -32,6 +32,11 @@ const config: ExpoConfig = {
   android: {
     package: ANDROID_PACKAGE,
   },
+  extra: {
+    eas: {
+      projectId: "d1aa1b6e-cf58-4e53-91be-109c4a69a44f",
+    },
+  },
 };
 
 export default config;
