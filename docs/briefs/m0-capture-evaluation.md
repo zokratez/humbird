@@ -1,6 +1,6 @@
 # M0 capture evaluation
 
-**Status:** Device probe ready; measurements pending on iPhone and Android emulator
+**Status:** Device probe ready; measurements blocked on local device/tool availability
 
 ## Requirements
 
@@ -39,3 +39,12 @@ Primary sources:
 Proceed with `react-native-audio-api` for the M0 device probe. The checked API can request mono PCM at 16 kHz in 512-frame callbacks, comfortably below the 2,048-frame ceiling. Only device measurement can establish whether actual format delivery and mic-to-screen latency meet the gate.
 
 The neutral M0 screen reports actual sample rate, channel count, frame count, and callback age. Accept this option only after an iPhone and Android emulator show mono 16 kHz, frames no larger than 2,048, and end-to-end mic-to-screen latency no greater than 120 ms. If any requirement fails within the half-day total time-box, use the documented Expo Module fallback: `AVAudioEngine` on iOS and `AudioRecord` on Android.
+
+## Device-verification log — 2026-07-15
+
+- The probe now retains and displays a session summary: delivered sample rates, channel counts, maximum frame count, average callback age, maximum callback age, and callback count. The same summary is emitted to the Metro console when capture stops.
+- Expo prebuild generated the native iOS project and the audio config plugin supplied microphone permissions correctly.
+- CocoaPods initially failed because pnpm resolved the optional `react-native-worklets` peer inside `react-native-audio-api`'s virtual store while the podspec tried to resolve it from the mobile app. Adding the already-compatible `react-native-worklets@0.10.2` as a direct mobile dependency fixed pod installation. This is a build-linkage correction, not an on-device capture failure.
+- Xcode 26.3 currently reports Sam's paired iPhone 15 Pro on iOS 27.0 beta as unavailable, with `ddiServicesAvailable: false` and no device tunnel. Installation and measurements cannot proceed until Xcode can mount device support, usually after the phone is unlocked and connected by USB or Xcode is updated to a version supporting the installed iOS beta.
+- No Android SDK, Java runtime, `adb`, emulator binary, or Android Studio installation is present on this Mac. Android format verification requires installing those free development tools and creating an emulator.
+- No device format or latency result is claimed yet. The custom Expo Module fallback is triggered only by an actual on-device capture failure or a failed format/latency measurement, not by missing host tooling.

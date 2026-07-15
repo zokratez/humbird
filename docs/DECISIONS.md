@@ -20,3 +20,12 @@
 
 **Cost to reverse:** None. This is a standing engineering practice.
 
+## 2026-07-15 — M0 capture callback size and platform verification
+
+**Context:** M0 permits frames no larger than 2,048 samples at 16 kHz. Device latency characteristics differ from emulator behavior.
+
+**Choice:** Request 512-frame callbacks at 16 kHz, equivalent to 32 ms of audio per callback. Accept `react-native-audio-api` on iOS only if the device delivers stable mono PCM at the requested format and measured callback age is no greater than 120 ms. Use the Android emulator for delivered-format verification only; emulator latency does not count against the 120 ms budget. Measure real Android latency during M6's Android device pass.
+
+**Why:** A 512-frame callback is tighter than the M0 ceiling and leaves more of the latency budget for capture delivery, pitch processing, and rendering. Emulator timing is not representative of physical Android audio hardware.
+
+**Cost to reverse:** Low. Buffer length is isolated in the capture adapter. Moving to the custom Expo Module fallback changes native capture implementation but preserves the engine frame contract.
