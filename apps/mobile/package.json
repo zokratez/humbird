@@ -1,0 +1,23 @@
+{
+  "name": "@humbird/mobile",
+  "version": "0.0.0",
+  "private": true,
+  "main": "expo-router/entry",
+  "scripts": {
+    "start": "expo start",
+    "ios": "expo run:ios",
+    "android": "expo run:android",
+    "typecheck": "tsc --noEmit",
+    "test": "node -e \"process.exit(0)\""
+  },
+  "dependencies": {
+    "expo": "57.0.4",
+    "expo-router": "57.0.4",
+    "react": "19.2.7",
+    "react-dom": "19.2.7",
+    "react-native": "0.86.0"
+  },
+  "devDependencies": {
+    "@types/react": "^19.2.2"
+  }
+}

@@ -1,0 +1,19 @@
+{
+  "name": "humbird",
+  "private": true,
+  "packageManager": "pnpm@10.29.3",
+  "engines": {
+    "node": ">=22 <23"
+  },
+  "scripts": {
+    "brand:check": "node scripts/check-brand-literals.mjs",
+    "format:check": "prettier --check .",
+    "typecheck": "pnpm --recursive typecheck",
+    "test": "pnpm --recursive test"
+  },
+  "devDependencies": {
+    "@types/node": "^24.10.1",
+    "prettier": "^3.7.4",
+    "typescript": "^6.0.2"
+  }
+}
