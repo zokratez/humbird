@@ -51,7 +51,7 @@ User-provided audio (file import, voice memo, a concert they recorded, an unplug
 - **Powers:** (1) *edits on command* — tool-calls only against the project JSON: `transpose`, `quantize`, `set_tempo`, `swap_instrument`, `add_chord_pad(key)`, `set_swing`, `apply_style(genre)`, `humanize`; every action undoable; (2) *suggests* next moves from the user's `prefs` record (favorite keys, tempos, instruments, genres — learned by app code, not model magic); (3) *teaches in context* — theory panels keyed to the user's own melody.
 - **Genre engine ("make it sound like jazz / classical / unplugged"):** deterministic music-theory rule packs — jazz = ii-V substitutions, extensions, swing; classical = voice-leading, arpeggiation; unplugged = acoustic banks, looser humanize; lo-fi, latin, etc. The agent narrates and applies packs; the packs are code, so results are instant, free, and consistent. Best-riffs/chords teaching content hangs off the same packs.
 - **Discipline:** model-agnostic provider interface (Atlas pattern), per-user daily caps, global budget kill switch. Nothing here can drain credits.
-- **Mascot:** the assistant speaks as the mascot (one character, working name Zumi — see chat note). Voice, name, and look are Sam's curation pass; the plumbing doesn't care what it's called.
+- **Mascot:** the assistant speaks as the mascot (one character, working name Tuno — see chat note). Voice, name, and look are Sam's curation pass; the plumbing doesn't care what it's called.
 
 ## 5. Social (Q13 "look at Suno") + directory (Q14 back burner)
 
@@ -91,6 +91,7 @@ Everything brand-touching lives in one config: display name, slug, URL scheme, d
 - **M6 — Money + onboarding.** RevenueCat hard paywall, age gate, first-hum-then-paywall onboarding, Android device pass.
 - **M7 — Social.** Profiles, feed, likes/comments, share/export to socials, remix-with-credit, publish rights check. Directory schema live, UI dark.
 - **M8 — Graphs + polish.** Melody analysis visuals, similarity-to-known-songs v1 (melodic contour match against open datasets), light gamification, store submissions both platforms, web (SaaS) target lit up.
+- **M9 — Rest (1.1).** Rest corner: a curated listening space of live/unplugged, real-instrument calm tracks. Unplugged channel: a community stream auto-fed from published tracks tagged or detected as acoustic. Rest-loop generator: stretch a user's own melody into a 10–30 minute ambient arrangement with time-stretch and slow harmonic pads voiced from `packages/theory`; deterministic, with no per-minute AI cost. Store submissions remain at M8; M9 ships as the 1.1 release.
 - **Final gate — the Golden Demo, verbatim, on camera.**
 
 Design pass: Sam curates whenever he wants; the shell stays neutral until then. Standing rules apply throughout: CLAUDE.md principles, one fix per commit, Playbook lessons at every milestone, new chat per shipped feature.
