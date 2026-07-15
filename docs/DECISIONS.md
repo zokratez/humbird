@@ -29,3 +29,5 @@
 **Why:** A 512-frame callback is tighter than the M0 ceiling and leaves more of the latency budget for capture delivery, pitch processing, and rendering. Emulator timing is not representative of physical Android audio hardware.
 
 **Cost to reverse:** Low. Buffer length is isolated in the capture adapter. Moving to the custom Expo Module fallback changes native capture implementation but preserves the engine frame contract.
+
+**Verification status (2026-07-15):** The Android API 36 ARM64 native build and APK installation succeeded, but no delivered-format result is recorded because host cache/filesystem corruption prevented a stable Metro/runtime session. Emulator timing remains diagnostic only. iOS remains unmeasured because Xcode CoreDevice cannot currently expose the paired iPhone as available. These host failures do not trigger the custom Expo Module fallback; that fallback requires an actual capture or format failure.

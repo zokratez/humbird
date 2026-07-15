@@ -1,6 +1,6 @@
 # M0 capture evaluation
 
-**Status:** Device probe ready; measurements blocked on local device/tool availability
+**Status:** Device probe and native builds ready; measurements blocked on host/device runtime availability
 
 ## Requirements
 
@@ -46,5 +46,8 @@ The neutral M0 screen reports actual sample rate, channel count, frame count, an
 - Expo prebuild generated the native iOS project and the audio config plugin supplied microphone permissions correctly.
 - CocoaPods initially failed because pnpm resolved the optional `react-native-worklets` peer inside `react-native-audio-api`'s virtual store while the podspec tried to resolve it from the mobile app. Adding the already-compatible `react-native-worklets@0.10.2` as a direct mobile dependency fixed pod installation. This is a build-linkage correction, not an on-device capture failure.
 - Xcode 26.3 currently reports Sam's paired iPhone 15 Pro on iOS 27.0 beta as unavailable, with `ddiServicesAvailable: false` and no device tunnel. Installation and measurements cannot proceed until Xcode can mount device support, usually after the phone is unlocked and connected by USB or Xcode is updated to a version supporting the installed iOS beta.
-- No Android SDK, Java runtime, `adb`, emulator binary, or Android Studio installation is present on this Mac. Android format verification requires installing those free development tools and creating an emulator.
+- Installed OpenJDK 17, Android command-line tools, API 36/build-tools 36.0.0, NDK 27.1, CMake 3.22.1, the Android emulator, and an API 36 Google APIs ARM64 system image. Created and booted `Humbird_M0_API_36` and installed the debug APK.
+- The first Android native build exposed a corrupted generated C++ cache (valid headers were read as null-filled). After a Gradle/CMake clean, an ARM64-only rebuild completed successfully with `react-native-audio-api` linked. This confirms native compilation and packaging, not delivered PCM format.
+- Runtime format verification remains pending. Under emulator/build memory pressure, the host null-filled the tracked root `package.json` and later corrupted Gradle's generated `executionHistory.bin`; the manifest was restored byte-for-byte from `HEAD`, Git object integrity passed, and a repository scan found no remaining null bytes outside ignored generated/dependency trees. Metro could not be brought up reliably before stopping the emulator to protect the worktree.
+- A subsequent iOS recheck timed out while CoreDeviceService initialized. The last authoritative device state remains paired but unavailable with no mounted device-support services.
 - No device format or latency result is claimed yet. The custom Expo Module fallback is triggered only by an actual on-device capture failure or a failed format/latency measurement, not by missing host tooling.
