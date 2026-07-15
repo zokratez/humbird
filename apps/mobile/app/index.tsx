@@ -7,6 +7,14 @@ import { APP_NAME } from "../config/brand";
 export default function HumSpikeScreen() {
   const recorderRef = useRef<AudioRecorder | null>(null);
   const startedAtRef = useRef(0);
+  const statsRef = useRef({
+    callbacks: 0,
+    ageTotalMs: 0,
+    maxAgeMs: 0,
+    maxFrames: 0,
+    sampleRates: new Set<number>(),
+    channelCounts: new Set<number>(),
+  });
   const [isRecording, setIsRecording] = useState(false);
   const [measurement, setMeasurement] = useState(
     "Ready for the 16 kHz mono capture probe.",
@@ -32,6 +40,14 @@ export default function HumSpikeScreen() {
     const recorder = new AudioRecorder();
     recorderRef.current = recorder;
     startedAtRef.current = Date.now();
+    statsRef.current = {
+      callbacks: 0,
+      ageTotalMs: 0,
+      maxAgeMs: 0,
+      maxFrames: 0,
+      sampleRates: new Set<number>(),
+      channelCounts: new Set<number>(),
+    };
 
     recorder.onError(({ message }) => {
       setMeasurement(`Capture error: ${message}`);
@@ -44,8 +60,16 @@ export default function HumSpikeScreen() {
           0,
           Date.now() - startedAtRef.current - when * 1_000,
         );
+        const stats = statsRef.current;
+        stats.callbacks += 1;
+        stats.ageTotalMs += callbackAgeMs;
+        stats.maxAgeMs = Math.max(stats.maxAgeMs, callbackAgeMs);
+        stats.maxFrames = Math.max(stats.maxFrames, numFrames);
+        stats.sampleRates.add(buffer.sampleRate);
+        stats.channelCounts.add(buffer.numberOfChannels);
+        const averageAgeMs = stats.ageTotalMs / stats.callbacks;
         setMeasurement(
-          `${buffer.sampleRate} Hz · ${buffer.numberOfChannels} ch · ${numFrames} frames · ${callbackAgeMs.toFixed(1)} ms callback age`,
+          `${[...stats.sampleRates].join("/")} Hz · ${[...stats.channelCounts].join("/")} ch · ≤${stats.maxFrames} frames · ${averageAgeMs.toFixed(1)} ms avg / ${stats.maxAgeMs.toFixed(1)} ms max age`,
         );
       },
     );
@@ -66,6 +90,13 @@ export default function HumSpikeScreen() {
     const recorder = recorderRef.current;
     if (!recorder) return;
     await recorder.stop();
+    const stats = statsRef.current;
+    const averageAgeMs = stats.callbacks
+      ? stats.ageTotalMs / stats.callbacks
+      : 0;
+    const summary = `${[...stats.sampleRates].join("/")} Hz · ${[...stats.channelCounts].join("/")} ch · ≤${stats.maxFrames} frames · ${averageAgeMs.toFixed(1)} ms avg / ${stats.maxAgeMs.toFixed(1)} ms max age · ${stats.callbacks} callbacks`;
+    console.log(`[M0 capture] ${summary}`);
+    setMeasurement(summary);
     recorder.clearOnAudioReady();
     recorder.clearOnError();
     recorderRef.current = null;
