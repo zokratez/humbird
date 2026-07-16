@@ -1,5 +1,17 @@
 # Decision log
 
+## 2026-07-15 — Use Spotify's released Basic Pitch ONNX model
+
+**Context:** M0 requires an on-device Basic Pitch pass and a two-day time box. Spotify's current Python repository ships `nmp.onnx` (230,444 bytes), while its TypeScript repository supplies framing and note-event post-processing behavior.
+
+**Choice:** Use the released ONNX artifact through `onnxruntime-react-native` 1.24.3, port the Apache-2.0 pre/post pipeline behind `Transcriber`, and compare real fixtures using `docs/briefs/m0-parity.md`. Convert again only if the released artifact fails parity.
+
+**License correction:** The Build Order calls `basic-pitch-ts` MIT; current Spotify metadata says Apache-2.0 with dual-license repository terms. Humbird selects Apache-2.0 and preserves notices.
+
+**Status:** Engine tests and typechecks pass. Real-fixture parity and device inference are pending; no synthetic hum fixtures were created.
+
+**Cost to reverse:** Low because the runtime is behind the required swappable interface.
+
 ## 2026-07-14 — M0 audio capture path
 
 **Context:** The architecture mentions Oboe/AAudio on Android, while Build Order 01 specifies an ordered M0 evaluation beginning with `react-native-audio-api`, followed by a custom native fallback.
