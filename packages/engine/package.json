@@ -9,6 +9,6 @@
   },
   "scripts": {
     "typecheck": "tsc --noEmit",
-    "test": "node --test src/yin.test.ts src/yin-fixtures.test.ts src/basicpitch/*.test.ts"
+    "test": "node --test src/yin.test.ts src/yin.property.test.ts src/yin-fixtures.test.ts src/basicpitch/*.test.ts"
   }
 }
